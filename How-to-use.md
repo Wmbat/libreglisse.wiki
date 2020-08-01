@@ -23,7 +23,8 @@ auto above_half() -> maybe<int>
 auto main() -> int
 {
     // The "map" function is only called if the monad has a value. you can use it to
-    // apply transformations to the potential value held in the monad
+    // apply transformations to the potential value held in the monad. The "map" function
+    // return a new maybe monad of type "maybe<float>" in this case.
     const auto result = above_half().map([](int val) -> float { 
         
         // We turn the int value between 51 and 100 to a floating point value between
@@ -85,3 +86,27 @@ auto main() -> int
 ## Either Example
 
 ## Handling code that may throw
+
+If you have to use a function or construct an object that may throw. you can wrap the throwing constructor or function
+as follows.
+```cpp
+auto main() -> int
+{
+    // The "try_wrap" function will return an "either<std::exception, std::vector<int>>" 
+    // type in this case. It will hold a "std::exception" if an exception was thrown
+    // during the creation of the vector, otherwise it will return the vector constructed
+    // in the "try_wrap" function.
+    const std::vector<int> result = monad::try_wrap<std::exception>([]{
+        return std::vector<int>{{0, 1, 2, 3, 4, 5, 6, 7, 8, 9}};
+    }).left_map([](const auto&){
+        // we transform the exception into an empty vector and return it.
+        return std::vector<int>{}; // Doesn't throw.
+    })
+    // And finaly, we join the monad to "merge" the two possible outcomes into one.
+    // We either have an empty vector if an error occured, or we have a vector containing
+    // the numbers between 0 and 9.
+    .join(); 
+
+    return std::accumulate(result.begin(), result.end(), 0);
+}
+```
