@@ -6,4 +6,7 @@ Users
 -----
 
 [Setting up](Setting-up)<br/>
-[How to use](How-to-use)
+[Maybe](Maybe)<br/>
+[Either](Either)<br/>
+[Result](Result)<br/>
+[Try](Try)
