@@ -3,4 +3,8 @@
 ## Users
 
 - [Setting up](Setting-up)
-- [How to use](How-to-use)
+- How to use
+    - [Maybe](Maybe)
+    - [Either](Either)
+    - [Result](Result)
+    - [Try](Try)
