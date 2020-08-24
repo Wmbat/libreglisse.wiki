@@ -8,3 +8,7 @@
     - [Either](Either)
     - [Result](Result)
     - [Try](Try)
+
+## Todo
+
+- [List of possible work](Extra-work)

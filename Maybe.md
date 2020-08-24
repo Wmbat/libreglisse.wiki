@@ -81,3 +81,25 @@ auto main() -> int
     return result.value_or(0u);
 }
 ```
+
+Objects may also be created in-place in the monad
+```cpp
+class vec3
+{
+public:
+    vec3() = default;
+    vec3(float x, float y, float z) : m_x{x}, m_y{y}, m_z{z} {}
+
+private:
+    float m_x{0.0f};
+    float m_y{0.0f};
+    float m_z{0.0f};
+};
+
+auto main() -> int
+{
+    const monad::maybe<vec3> maybe_vec{std::in_place, 10, 10, 10};
+
+    return 0;
+}
+```

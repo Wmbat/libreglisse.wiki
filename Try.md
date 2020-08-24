@@ -1,4 +1,4 @@
-The **try_wrap** function
+The **try_wrap** function allows to take a function that may throw an exception and turn in into a **result** monad.
 
 ```cpp
 auto main() -> int
