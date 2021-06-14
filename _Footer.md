@@ -1,1 +1,0 @@
-This is the _monads_ wiki. [Wiki Home](https://github.com/Wmbat/monads/wiki)
